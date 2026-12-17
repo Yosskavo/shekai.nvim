@@ -1,26 +1,26 @@
 return function(p, config)
     return {
         -- HTML Tags & Delimiters (<div ... >)
-        ["@tag.html"]               = { fg = p.red, bold = true },
-        ["@tag.builtin.html"]       = { fg = p.red, bold = true },
-        ["@tag.delimiter.html"]     = { fg = p.punct_light },
+        ["@tag.html"]               = { link = "@tag" },
+        ["@tag.builtin.html"]       = { link = "@tag.builtin" },
+        ["@tag.delimiter.html"]     = { link = "@tag.delimiter" },
         htmlTag                     = { fg = p.punct_light },
         htmlEndTag                  = { fg = p.punct_light },
         htmlTagName                 = { fg = p.red, bold = true },
         htmlArg                     = { fg = p.tokyo_gold, italic = true },
 
         -- Attributes & Values (class="btn", id="header")
-        ["@tag.attribute.html"]     = { fg = p.tokyo_gold, italic = true },
-        ["@string.html"]            = { fg = p.gold },
+        ["@tag.attribute.html"]     = { link = "@tag.attribute" },
+        ["@string.html"]            = { link = "@string" },
         htmlString                  = { fg = p.gold },
         htmlValue                   = { fg = p.gold },
 
         -- Special Elements & Entities (&copy;, &nbsp;)
-        ["@character.special.html"] = { fg = p.orange, bold = true },
+        ["@character.special.html"] = { link = "@character" },
         htmlSpecialChar             = { fg = p.orange, bold = true },
 
         -- DOCTYPE & Structure
-        ["@keyword.directive.html"] = { fg = p.plum_soft, bold = true, italic = true },
+        ["@keyword.directive.html"] = { link = "@keyword.directive" },
         htmlDoctype                 = { fg = p.plum_soft, bold = true, italic = true },
         htmlTitle                   = { fg = p.fg_bright, bold = true },
         htmlH1                      = { fg = p.purple_tokyo, bold = true },

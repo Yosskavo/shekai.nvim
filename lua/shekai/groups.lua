@@ -57,7 +57,6 @@ function M.get_groups(config, p)
 
     for _, mod in ipairs(modules) do
         local mod_path = "shekai.groups." .. mod
-        package.loaded[mod_path] = nil
         local mod_content = require(mod_path)
         local module_highlights = {}
 

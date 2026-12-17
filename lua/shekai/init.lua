@@ -1,15 +1,18 @@
-local M = {}
-
-M.config = {}
+local M = { config = {} }
 
 function M.setup(opts)
     if opts then
         M.config = vim.tbl_deep_extend("force", M.config, opts)
     end
+    M.load()
+end
 
-    if vim.g.colors_name then
-        vim.cmd("hi clear")
+function M.load()
+    if vim.o.background ~= "dark" then
+        vim.g.colors_name = nil
+        vim.o.background = "dark"
     end
+    vim.cmd.highlight("clear")
     vim.o.termguicolors = true
     vim.g.colors_name = "shekai"
 
@@ -21,20 +24,6 @@ function M.setup(opts)
     end
 
     require("shekai.autocmd").setup(M.config, colors)
-
-    local status_ok, lualine = pcall(require, "lualine")
-    if status_ok then
-        local ok, current_config = pcall(lualine.get_config)
-        if ok and current_config then
-            current_config.options = current_config.options or {}
-            current_config.options.theme = require("shekai.lualine").get_theme(colors)
-            pcall(lualine.setup, current_config)
-        end
-    end
-end
-
-function M.load()
-    M.setup()
 end
 
 return M

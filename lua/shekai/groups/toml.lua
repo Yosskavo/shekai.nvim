@@ -1,20 +1,20 @@
 return function(p, config)
     return {
         -- Tree-sitter
-        ["@type.toml"]                   = { fg = p.turquoise, bold = true }, -- [table] / [[array]] headers
-        ["@property.toml"]               = { fg = p.blue_main, bold = true },
-        ["@variable.member.toml"]        = { fg = p.purple_tokyo, italic = true }, -- nested dotted keys
-        ["@string.toml"]                 = { fg = p.gold },
-        ["@string.escape.toml"]          = { fg = p.tokyo_gold, bold = true },
+        ["@type.toml"]                   = { link = "@type" }, -- [table] / [[array]] headers
+        ["@property.toml"]               = { link = "@property" },
+        ["@variable.member.toml"]        = { link = "@variable.member" }, -- nested dotted keys
+        ["@string.toml"]                 = { link = "@string" },
+        ["@string.escape.toml"]          = { link = "@string.escape" },
         ["@string.special.toml"]         = { fg = p.light_teal, italic = true }, -- ISO dates & times
         ["@string.special.time.toml"]    = { fg = p.light_teal, italic = true },
-        ["@number.toml"]                 = { fg = p.tokyo_orange, bold = true },
-        ["@number.float.toml"]           = { fg = p.gruvbox_orange, bold = true },
-        ["@boolean.toml"]                = { fg = p.red, bold = true },
-        ["@operator.toml"]               = { fg = p.operator_light }, -- =
-        ["@punctuation.bracket.toml"]    = { fg = p.bracket_light },
-        ["@punctuation.delimiter.toml"]  = { fg = p.punct_light },
-        ["@comment.toml"]                = { fg = p.fg_faint, italic = true },
+        ["@number.toml"]                 = { link = "@number" },
+        ["@number.float.toml"]           = { link = "@number.float" },
+        ["@boolean.toml"]                = { link = "@boolean" },
+        ["@operator.toml"]               = { link = "@operator" }, -- =
+        ["@punctuation.bracket.toml"]    = { link = "@punctuation.bracket" },
+        ["@punctuation.delimiter.toml"]  = { link = "@punctuation.delimiter" },
+        ["@comment.toml"]                = { link = "@comment" },
 
         -- Built-in Vim Syntax Fallback
         tomlTable                        = { fg = p.turquoise, bold = true },

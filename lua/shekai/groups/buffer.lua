@@ -8,7 +8,7 @@ return function(p, config)
         BufferVisible      = { bg = inactive_bg },
         BufferCurrentPin   = { fg = p.rose, bg = active_bg },
         BufferVisiblePin   = { fg = p.rose, bg = inactive_bg },
-        BufferVisibleERROR = { fg = p.deep_blood, bg = inactive_bg },
+        BufferVisibleERROR = { fg = p.red, bg = inactive_bg },
         BufferCurrentERROR = { fg = p.red, bg = active_bg },
         BufferVisibleHINT  = { fg = p.green_lime, bg = inactive_bg },
         BufferCurrentHINT  = { fg = p.light_green, bg = active_bg },
@@ -51,10 +51,10 @@ return function(p, config)
 
         BufferLineErrorSelected           = { fg = p.red,        bg = active_bg, bold = true },
         BufferLineErrorDiagnosticSelected = { fg = p.red,        bg = active_bg, bold = true },
-        BufferLineErrorVisible            = { fg = p.deep_blood, bg = inactive_bg },
-        BufferLineErrorDiagnosticVisible  = { fg = p.deep_blood, bg = inactive_bg },
-        BufferLineError                   = { fg = p.deep_blood, bg = inactive_bg },
-        BufferLineErrorDiagnostic         = { fg = p.deep_blood, bg = inactive_bg },
+        BufferLineErrorVisible            = { fg = p.red, bg = inactive_bg },
+        BufferLineErrorDiagnosticVisible  = { fg = p.red, bg = inactive_bg },
+        BufferLineError                   = { fg = p.red, bg = inactive_bg },
+        BufferLineErrorDiagnostic         = { fg = p.red, bg = inactive_bg },
 
         BufferLineWarningSelected           = { fg = p.abyss_yellow_fg, bg = active_bg },
         BufferLineWarningDiagnosticSelected = { fg = p.abyss_yellow_fg, bg = active_bg },

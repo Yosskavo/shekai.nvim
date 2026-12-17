@@ -21,9 +21,9 @@ return function(p, config)
         GitSignsTopdeleteLn       = { bg = p.night_abyss },
         GitSignsUntrackedLn       = { bg = p.marine_ink },
 
-        GitSignsAddInline         = { bg = p.green_deep, fg = p.fg_bright },
-        GitSignsChangeInline      = { bg = p.marine_mist, fg = p.fg_bright },
-        GitSignsDeleteInline      = { bg = p.deep_blood, fg = p.fg_bright },
+        GitSignsAddInline         = { bg = p.diff_add, fg = p.sage },
+        GitSignsChangeInline      = { bg = p.diff_text, fg = p.fg_bright },
+        GitSignsDeleteInline      = { bg = p.diff_remove, fg = p.red },
 
         GitSignsAddPreview        = { bg = p.naval_green },
         GitSignsDeletePreview     = { bg = p.night_abyss },

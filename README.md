@@ -1,6 +1,8 @@
 ## Welcome to shekai.nvim
 
-A deep, dark-marine Neovim colorscheme designed with high contrast, calm aesthetics, and fine-tuned syntax and plugin highlights.
+A dark marine Neovim colorscheme with a deep slate editor, lighter floating windows, and consistent colors across Tree-sitter and LSP.
+
+Teal marks functions, lavender marks keywords, sage marks strings, blue marks types, and peach marks numbers. Sidebars and borders stay steady as you switch modes. The Shekai lualine theme uses color in the mode badge.
 
 ### Installation
 

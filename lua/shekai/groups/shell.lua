@@ -1,15 +1,15 @@
 return function(p, config)
     return {
         -- Tree-sitter (bash / sh / zsh)
-        ["@function.builtin.bash"]        = { fg = p.blue_main, bold = true }, -- echo, export, cd, source, alias, local
-        ["@function.call.bash"]           = { fg = p.blue_accent, bold = true }, -- external commands (git, docker, grep)
-        ["@variable.bash"]                = { fg = p.light_blue },
-        ["@variable.builtin.bash"]        = { fg = p.light_red, bold = true }, -- $?, $#, $@, $*, $1..$9
-        ["@variable.parameter.bash"]      = { fg = p.violet_glow, italic = true }, -- CLI flags (-la, --verbose)
-        ["@constant.bash"]                = { fg = p.peach_light, bold = true }, -- UPPERCASE_ENV_VARS
-        ["@punctuation.special.bash"]     = { fg = p.amber, bold = true }, -- $, ${}, $()
-        ["@operator.bash"]                = { fg = p.operator_light, bold = true }, -- |, &&, ||, >, >>, <<
-        ["@keyword.directive.bash"]       = { fg = p.light_teal, bold = true }, -- #!/bin/bash, #!/usr/bin/env zsh
+        ["@function.builtin.bash"]        = { link = "@function.builtin" }, -- echo, export, cd, source, alias, local
+        ["@function.call.bash"]           = { link = "@function" }, -- external commands (git, docker, grep)
+        ["@variable.bash"]                = { link = "@variable" },
+        ["@variable.builtin.bash"]        = { link = "@variable.builtin" }, -- $?, $#, $@, $*, $1..$9
+        ["@variable.parameter.bash"]      = { link = "@variable.parameter" }, -- CLI flags (-la, --verbose)
+        ["@constant.bash"]                = { link = "@constant" }, -- UPPERCASE_ENV_VARS
+        ["@punctuation.special.bash"]     = { link = "@punctuation.special" }, -- $, ${}, $()
+        ["@operator.bash"]                = { link = "@operator" }, -- |, &&, ||, >, >>, <<
+        ["@keyword.directive.bash"]       = { link = "@keyword.directive" }, -- #!/bin/bash, #!/usr/bin/env zsh
         ["@string.special.path.bash"]     = { fg = p.gold, underline = true },
 
         -- Built-in Vim Syntax Fallback (sh & zsh)

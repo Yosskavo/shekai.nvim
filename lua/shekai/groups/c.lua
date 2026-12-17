@@ -1,12 +1,12 @@
 return function(p, config)
     return {
-        ["@keyword.directive.c"]        = { fg = p.light_teal, bold = true },
-        ["@keyword.directive.define.c"] = { fg = p.light_teal, bold = true, italic = true },
-        ["@type.builtin.c"]             = { fg = p.tokyo_blue, italic = true },
-        ["@type.qualifier.c"]           = { fg = p.light_magenta, italic = true },
-        ["@operator.c"]                 = { fg = p.operator_light },
-        ["@variable.member.c"]          = { fg = p.light_purple, italic = true },
-        ["@constant.macro.c"]           = { fg = p.amber, bold = true },
-        ["@function.macro.c"]           = { fg = p.plum_soft, italic = true },
+        ["@keyword.directive.c"]        = { link = "@keyword.directive" },
+        ["@keyword.directive.define.c"] = { link = "@keyword" },
+        ["@type.builtin.c"]             = { link = "@type.builtin" },
+        ["@type.qualifier.c"]           = { link = "@type.qualifier" },
+        ["@operator.c"]                 = { link = "@operator" },
+        ["@variable.member.c"]          = { link = "@variable.member" },
+        ["@constant.macro.c"]           = { link = "@constant" },
+        ["@function.macro.c"]           = { link = "@function.macro" },
     }
 end
