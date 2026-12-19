@@ -5,67 +5,27 @@ function M.get_groups(config, p)
     p = p or require("shekai.colors").get_colors()
     local all_highlights = {}
 
-    local modules = {
-        "normal",
-        "cursor",
-        "lang",
-        "dash",
-        "telescope",
-        "buffer",
-        "diagnostic",
-        "cmp",
-        "noice",
-        "notify",
-        "todo",
-        "md",
-        "fzf",
-        "oil",
-        "neotree",
-        "flash",
-        "msg",
-        "which-key",
-        "man",
-        "glance",
-        "blink",
-        "docker",
-        "c",
-        "cpp",
-        "odin",
-        "html",
-        "css",
-        "js",
-        "mini",
-        "gitsigns",
-        "trouble",
-        "mason",
-        "toggleterm",
-        "treesitter-context",
-        "ufo",
-        "grug-far",
-        "harpoon",
-        "json",
-        "yaml",
-        "toml",
-        "shell",
-        "python",
-        "go",
-        "zig",
-        "lua",
-        "d",
-        "java",
-    }
-
-    for _, mod in ipairs(modules) do
-        local mod_content = require("shekai.groups." .. mod)
-        local module_highlights = {}
-
-        if type(mod_content) == "function" then
-            module_highlights = mod_content(p, config)
-        elseif type(mod_content) == "table" then
-            module_highlights = mod_content
+    local discovered = {}
+    for _, path in ipairs(vim.api.nvim_get_runtime_file("lua/shekai/grammer/*.lua", true)) do
+        local name = vim.fn.fnamemodify(path, ":t"):match("^([^.]+)%.lua$")
+        if name then
+            discovered[name] = true
         end
+    end
 
-        all_highlights = vim.tbl_extend("force", all_highlights, module_highlights)
+    local modules = vim.tbl_keys(discovered)
+    table.sort(modules)
+
+    for _, name in ipairs(modules) do
+        local highlights = require("shekai.grammer." .. name)
+        if type(highlights) == "function" then
+            highlights = highlights(p, config)
+        end
+        if type(highlights) == "table" then
+            -- The Normal/UI defaults yield to specialized highlights.
+            local merge = name == "normal" and "keep" or "force"
+            all_highlights = vim.tbl_extend(merge, all_highlights, highlights)
+        end
     end
 
     return all_highlights
