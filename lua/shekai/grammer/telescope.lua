@@ -10,6 +10,8 @@ return function(p, config)
         TelescopeResultsNormal = { fg = p.silver, bg = results_bg },
         TelescopeResultsBorder = { fg = p.blue_accent, bg = results_bg },
         TelescopeResultsTitle  = { fg = p.blue_sky, bold = true },
+        TelescopeResultsMethod = { link = "@function.method" },
+        TelescopeResultsStruct = { link = "Structure" },
         TelescopePreviewNormal = { fg = p.fg_main, bg = bg },
         TelescopePreviewBorder = { fg = p.violet, bg = bg },
         TelescopePreviewTitle  = { fg = p.emerald, bold = true },
