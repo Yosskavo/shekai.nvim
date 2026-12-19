@@ -1,15 +1,12 @@
 local M = {}
 
-function M.setup(config, colors)
+function M.setup(_, colors)
     colors = colors or require("shekai.colors").get_colors()
-    local palette = require("shekai.ui_mode")
-
-    -- 1. Setup Mode-Changing Borders
-    local border_group = vim.api.nvim_create_augroup("FloatBorderModeColor", { clear = true })
+    local mode_colors = require("shekai.ui_mode").get_mode_colors(colors)
+    local group = vim.api.nvim_create_augroup("ShekaiHighlights", { clear = true })
 
     local function update_borders()
         local mode = vim.api.nvim_get_mode().mode
-        local mode_colors = palette.get_mode_colors(colors)
         local color = mode_colors[mode] or mode_colors['n']
         local bg = colors.bg_alt
 
@@ -32,7 +29,7 @@ function M.setup(config, colors)
     end
 
     vim.api.nvim_create_autocmd("ModeChanged", {
-        group = border_group,
+        group = group,
         pattern = "*:*",
         callback = function()
             update_borders()
@@ -40,18 +37,26 @@ function M.setup(config, colors)
         end,
     })
 
-    -- Initial call to set borders on load
     update_borders()
 
-    -- 2. Yank Highlight
     local yank_fg = colors.bg_alt
     vim.api.nvim_set_hl(0, "yankhl", { bg = colors.amber, fg = yank_fg, bold = true })
     vim.api.nvim_create_autocmd("TextYankPost", {
-        group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
+        group = group,
         callback = function()
             local hl = vim.hl or vim.highlight
-            if hl and hl.on_yank then
-                hl.on_yank({ higroup = "yankhl", timeout = 200 })
+            local highlight_yank = hl and (hl.hl_op or hl.on_yank)
+            if highlight_yank then
+                highlight_yank({ higroup = "yankhl", timeout = 200 })
+            end
+        end,
+    })
+
+    vim.api.nvim_create_autocmd("ColorScheme", {
+        group = group,
+        callback = function()
+            if vim.g.colors_name ~= "shekai" then
+                vim.api.nvim_del_augroup_by_id(group)
             end
         end,
     })

@@ -43,22 +43,20 @@ function M.get_groups(config, p)
         "ufo",
         "grug-far",
         "harpoon",
-	"json",
-	"yaml",
-	"toml",
-	"shell",
-	"python",
-	"go",
-	"zig",
-	"lua",
-	"d",
-	"java"
+        "json",
+        "yaml",
+        "toml",
+        "shell",
+        "python",
+        "go",
+        "zig",
+        "lua",
+        "d",
+        "java",
     }
 
     for _, mod in ipairs(modules) do
-        local mod_path = "shekai.groups." .. mod
-        package.loaded[mod_path] = nil
-        local mod_content = require(mod_path)
+        local mod_content = require("shekai.groups." .. mod)
         local module_highlights = {}
 
         if type(mod_content) == "function" then

@@ -1,12 +1,13 @@
-local M = {}
-
-M.config = {}
+local M = { config = {} }
 
 function M.setup(opts)
     if opts then
         M.config = vim.tbl_deep_extend("force", M.config, opts)
     end
+    M.load()
+end
 
+function M.load()
     if vim.g.colors_name then
         vim.cmd("hi clear")
     end
@@ -31,10 +32,6 @@ function M.setup(opts)
             pcall(lualine.setup, current_config)
         end
     end
-end
-
-function M.load()
-    M.setup()
 end
 
 return M
