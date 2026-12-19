@@ -1,13 +1,13 @@
 return function(p, config)
     local menu_bg = p.bg_alt
     local doc_bg = p.bg_dim
-    local border_fg = p.border
+    local border_fg = p.blue_accent
 
     return {
         -- 1. Main Suggestion Menu UI
         BlinkCmpMenu = { bg = menu_bg, fg = p.fg_main },
-        BlinkCmpMenuBorder = { link = "FloatBorder" },
-        BlinkCmpMenuSelection = { link = "PmenuSel" },
+        BlinkCmpMenuBorder = { bg = menu_bg, fg = border_fg },
+        BlinkCmpMenuSelection = { bg = p.selection, fg = p.fg_bright, bold = true },
 
         -- 2. Documentation Menu UI
         BlinkCmpDoc = { bg = doc_bg, fg = p.fg_soft },

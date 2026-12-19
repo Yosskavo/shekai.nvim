@@ -4,7 +4,7 @@ return function(p, config)
 
     return {
         GlancePreviewNormal      = { bg = preview_bg },
-        GlancePreviewMatch       = { bg = p.amber, fg = p.bg, bold = true },
+        GlancePreviewMatch       = { bg = p.amber, fg = p.silver, bold = true },
         GlancePreviewCursorLine  = { link = "CursorLine" },
         GlancePreviewSignColumn  = { link = "GlancePreviewNormal" },
         GlancePreviewEndOfBuffer = { fg = p.light_marine },

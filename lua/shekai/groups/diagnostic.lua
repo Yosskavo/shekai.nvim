@@ -20,11 +20,11 @@ return function(p, config)
         DiagnosticVirtualTextHint   = { fg = p.light_green, bg = p.selection },
         DiagnosticVirtualTextOk     = { fg = p.green_main, bg = p.selection },
 
-        DiagnosticUnderlineError    = { sp = p.red, undercurl = true },
+        DiagnosticUnderlineError    = { fg = p.red, undercurl = true, bold = true },
         DiagnosticUnderlineWarn     = { fg = p.light_yellow, undercurl = true },
         DiagnosticUnderlineInfo     = { fg = p.light_blue, undercurl = true },
         DiagnosticUnderlineHint     = { fg = p.light_green, undercurl = true },
-        DiagnosticUnderlineOk       = { sp = p.green_main, underline = true },
+        DiagnosticUnderlineOk       = { fg = p.green_main, underline = true },
 
         DiagnosticFloatingError     = { fg = p.red, bg = float_bg },
         DiagnosticFloatingWarn      = { fg = p.light_yellow, bg = float_bg },
@@ -32,7 +32,7 @@ return function(p, config)
         DiagnosticFloatingHint      = { fg = p.light_green, bg = float_bg },
         DiagnosticFloatingOk        = { fg = p.green_main, bg = float_bg },
 
-        LspSignatureActiveParameter = { sp = p.gold, undercurl = true, bg = float_bg },
+        LspSignatureActiveParameter = { fg = p.gold, undercurl = true, bold = true, bg = float_bg },
         LspFloatWinNormal           = { fg = p.fg_main, bg = float_bg },
         LspFloatWinBorder           = { fg = p.blue_accent, bg = float_bg },
         LspInfoBorder               = { fg = p.blue_accent, bg = float_bg },

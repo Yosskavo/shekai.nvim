@@ -1,12 +1,16 @@
 return function(p, config)
     local menu_bg = p.bg_alt
     local doc_bg = p.bg_dim
-    local border_fg = p.border
+    local border_fg = p.blue_accent
 
     return {
+        Pmenu                 = { fg = p.fg_muted, bg = menu_bg },
+        PmenuSel              = { fg = p.gold, bg = p.selection, bold = true },
+        PmenuSbar             = { fg = p.fg_soft, bg = p.blue_accent },
+        PmenuThumb            = { fg = p.fg_faint, bg = p.selection },
 
         CmpPmenu              = { fg = p.fg_main, bg = menu_bg },
-        CmpPmenuBorder        = { link = "FloatBorder" },
+        CmpPmenuBorder        = { fg = border_fg, bg = menu_bg },
 
         CmpDocumentation      = { fg = p.fg_soft, bg = doc_bg },
         CmpDocumentationBorder = { fg = border_fg, bg = doc_bg },

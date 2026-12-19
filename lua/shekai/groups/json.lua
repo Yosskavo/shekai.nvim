@@ -1,16 +1,16 @@
 return function(p, config)
     return {
         -- Tree-sitter
-        ["@property.json"]               = { link = "@property" },
-        ["@string.json"]                 = { link = "@string" },
-        ["@string.escape.json"]          = { link = "@string.escape" },
-        ["@number.json"]                 = { link = "@number" },
-        ["@number.float.json"]           = { link = "@number.float" },
-        ["@boolean.json"]                = { link = "@boolean" },
-        ["@constant.builtin.json"]       = { link = "@constant.builtin" }, -- null
-        ["@punctuation.bracket.json"]    = { link = "@punctuation.bracket" },
-        ["@punctuation.delimiter.json"]  = { link = "@punctuation.delimiter" },
-        ["@comment.json"]                = { link = "@comment" }, -- jsonc
+        ["@property.json"]               = { fg = p.blue_main, bold = true },
+        ["@string.json"]                 = { fg = p.gold },
+        ["@string.escape.json"]          = { fg = p.tokyo_gold, bold = true },
+        ["@number.json"]                 = { fg = p.tokyo_orange, bold = true },
+        ["@number.float.json"]           = { fg = p.gruvbox_orange, bold = true },
+        ["@boolean.json"]                = { fg = p.red, bold = true },
+        ["@constant.builtin.json"]       = { fg = p.tokyo_orange, bold = true, italic = true }, -- null
+        ["@punctuation.bracket.json"]    = { fg = p.bracket_light },
+        ["@punctuation.delimiter.json"]  = { fg = p.punct_light },
+        ["@comment.json"]                = { fg = p.fg_faint, italic = true }, -- jsonc
 
         -- Built-in Vim Syntax Fallback
         jsonKeyword                      = { fg = p.blue_main, bold = true },

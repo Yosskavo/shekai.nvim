@@ -1,19 +1,19 @@
 return function(p, config)
     return {
         -- Tree-sitter
-        ["@property.yaml"]               = { link = "@property" },
-        ["@string.yaml"]                 = { link = "@string" },
-        ["@string.escape.yaml"]          = { link = "@string.escape" },
-        ["@number.yaml"]                 = { link = "@number" },
-        ["@number.float.yaml"]           = { link = "@number.float" },
-        ["@boolean.yaml"]                = { link = "@boolean" },
-        ["@constant.builtin.yaml"]       = { link = "@constant.builtin" }, -- null / ~
-        ["@label.yaml"]                  = { link = "@label" }, -- &anchors and *aliases
-        ["@type.yaml"]                   = { link = "@type" }, -- !!str / !tag
-        ["@punctuation.special.yaml"]    = { link = "@punctuation.special" }, -- |, >, ---, ...
-        ["@punctuation.delimiter.yaml"]  = { link = "@punctuation.delimiter" }, -- :, -, ,
-        ["@punctuation.bracket.yaml"]    = { link = "@punctuation.bracket" }, -- [], {}
-        ["@comment.yaml"]                = { link = "@comment" },
+        ["@property.yaml"]               = { fg = p.blue_main, bold = true },
+        ["@string.yaml"]                 = { fg = p.gold },
+        ["@string.escape.yaml"]          = { fg = p.tokyo_gold, bold = true },
+        ["@number.yaml"]                 = { fg = p.tokyo_orange, bold = true },
+        ["@number.float.yaml"]           = { fg = p.gruvbox_orange, bold = true },
+        ["@boolean.yaml"]                = { fg = p.red, bold = true },
+        ["@constant.builtin.yaml"]       = { fg = p.tokyo_orange, bold = true, italic = true }, -- null / ~
+        ["@label.yaml"]                  = { fg = p.light_purple, bold = true, italic = true }, -- &anchors and *aliases
+        ["@type.yaml"]                   = { fg = p.violet_glow, italic = true }, -- !!str / !tag
+        ["@punctuation.special.yaml"]    = { fg = p.amber, bold = true }, -- |, >, ---, ...
+        ["@punctuation.delimiter.yaml"]  = { fg = p.punct_light }, -- :, -, ,
+        ["@punctuation.bracket.yaml"]    = { fg = p.bracket_light }, -- [], {}
+        ["@comment.yaml"]                = { fg = p.fg_faint, italic = true },
 
         -- Built-in Vim Syntax Fallback
         yamlBlockMappingKey              = { fg = p.blue_main, bold = true },

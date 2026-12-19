@@ -1,23 +1,23 @@
 return function(p, config)
     return {
         -- Selectors (.class, #id, tag)
-        ["@type.tag.css"]              = { link = "@type" },
-        ["@type.class.css"]            = { link = "@type" },
-        ["@type.id.css"]               = { link = "@type" },
+        ["@type.tag.css"]              = { fg = p.red, bold = true },
+        ["@type.class.css"]            = { fg = p.tokyo_gold, bold = true },
+        ["@type.id.css"]               = { fg = p.tokyo_orange, bold = true },
         cssTagName                     = { fg = p.red, bold = true },
         cssClassName                   = { fg = p.tokyo_gold, bold = true },
         cssIdentifier                  = { fg = p.tokyo_orange, bold = true },
         cssSelectorOp                  = { fg = p.violet },
 
         -- Properties & Values (color: red;)
-        ["@property.css"]              = { link = "@property" },
-        ["@string.css"]                = { link = "@string" },
-        ["@keyword.css"]               = { link = "@keyword" },
+        ["@property.css"]              = { fg = p.blue_sky },
+        ["@string.css"]                = { fg = p.light_purple },
+        ["@keyword.css"]               = { fg = p.light_purple },
         cssProp                        = { fg = p.blue_sky },
         cssAttr                        = { fg = p.light_purple },
 
         -- Units, Numbers & Colors (10px, #ff0000)
-        ["@number.css"]                = { link = "@number" },
+        ["@number.css"]                = { fg = p.tokyo_orange, bold = true },
         ["@color.css"]                 = { fg = p.amber, bold = true },
         cssValueNumber                 = { fg = p.tokyo_orange, bold = true },
         cssUnitId                      = { fg = p.gruvbox_orange, bold = true },
@@ -25,19 +25,19 @@ return function(p, config)
 
         -- Pseudo-classes & Pseudo-elements (:hover, ::before)
         ["@attribute.css"]             = { fg = p.violet_glow, italic = true },
-        ["@type.qualifier.css"]        = { link = "@type.qualifier" },
+        ["@type.qualifier.css"]        = { fg = p.violet_glow, italic = true },
         cssPseudoClass                 = { fg = p.violet_glow, italic = true },
         cssPseudoClassId               = { fg = p.violet_glow, italic = true },
 
         -- At-Rules & Directives (@media, @keyframes, @import)
-        ["@keyword.directive.css"]     = { link = "@keyword.directive" },
+        ["@keyword.directive.css"]     = { fg = p.magenta_bright, bold = true, italic = true },
         cssMedia                       = { fg = p.magenta_bright, bold = true, italic = true },
         cssKeyframe                    = { fg = p.magenta_bright, bold = true, italic = true },
         cssAtRule                      = { fg = p.magenta_bright, bold = true },
 
         -- Delimiters & Brackets
-        ["@punctuation.delimiter.css"] = { link = "@punctuation.delimiter" },
-        ["@punctuation.bracket.css"]   = { link = "@punctuation.bracket" },
+        ["@punctuation.delimiter.css"] = { fg = p.bracket_light },
+        ["@punctuation.bracket.css"]   = { fg = p.bracket_light },
         cssBraces                      = { fg = p.bracket_light },
     }
 end

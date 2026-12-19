@@ -1,13 +1,13 @@
 return function(p, config)
     return {
-        ["@keyword.import.odin"]    = { link = "@keyword" },
-        ["@module.odin"]            = { link = "@module" },
-        ["@keyword.procedure.odin"] = { link = "@keyword" },
-        ["@variable.builtin.odin"]  = { link = "@variable.builtin" },
-        ["@function.builtin.odin"]  = { link = "@function.builtin" },
-        ["@type.odin"]              = { link = "@type" },
-        ["@type.builtin.odin"]      = { link = "@type.builtin" },
-        ["@keyword.directive.odin"] = { link = "@keyword.directive" },
+        ["@keyword.import.odin"]    = { fg = p.mist_cyan, italic = true },
+        ["@module.odin"]            = { fg = p.module_light, bold = true },
+        ["@keyword.procedure.odin"] = { fg = p.blue_main, bold = true },
+        ["@variable.builtin.odin"]  = { fg = p.light_red, italic = true },
+        ["@function.builtin.odin"]  = { fg = p.blue_electric, bold = true },
+        ["@type.odin"]              = { fg = p.type_blue },
+        ["@type.builtin.odin"]      = { fg = p.tokyo_blue, italic = true },
+        ["@keyword.directive.odin"] = { fg = p.light_teal, bold = true, italic = true },
         ["@attribute.odin"]         = { fg = p.amber, bold = true },
     }
 end
